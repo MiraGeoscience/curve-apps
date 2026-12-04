@@ -12,8 +12,12 @@ along with various metrics for characterization and targeting.
 
 The peak-finder application can operate in two modes:
 
- - :ref:`Interactive <peak_finder_interactive_application>` (shown above)
- - :ref:`Standalone <peak_finder_standalone_application>`
+.. toctree::
+   :maxdepth: 1
+
+   interactive_application
+   standalone_application
+
 
 While initially designed for TEM data, the same application can be used for
 characterization of anomalies of mixed data types (eg. magnetics, gravity,
@@ -64,6 +68,8 @@ proximity:
 
 .. figure:: ../images/peak_finder/methodology/peak_finder_params.png
     :name: anomaly
+
+.. _Detection Parameters:
 
 Detection Parameters
 --------------------

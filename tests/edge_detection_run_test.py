@@ -105,7 +105,7 @@ def test_merge_length(tmp_path: Path):
             "data": data,
             "line_length": 12,
             "line_gap": 1,
-            "sigma": 1,
+            "sigma": 0.5,
             "export_as": "square",
             "merge_length": 10.0,
         }
