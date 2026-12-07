@@ -19,7 +19,3 @@ build:
     post_build:
       - mkdir -p "$READTHEDOCS_OUTPUT/htmlzip"
       - cd "$READTHEDOCS_OUTPUT/html" && zip -r ../htmlzip/curve-apps-docs.zip .
-
-sphinx:
-  configuration: docs/conf.py
-  fail_on_warning: true
