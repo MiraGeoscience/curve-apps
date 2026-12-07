@@ -32,7 +32,7 @@ from tqdm import tqdm
 
 from curve_apps.peak_finder.constants import validations
 from curve_apps.peak_finder.line_anomaly import LineAnomaly
-from curve_apps.peak_finder.params import PeakFinderParams
+from curve_apps.peak_finder.options import PeakFinderParams
 from curve_apps.trend_lines.driver import TrendLinesDriver
 from curve_apps.trend_lines.options import TrendLineParameters
 
@@ -65,7 +65,7 @@ class PeakFinderDriver(Driver):
         property_groups: list[PropertyGroup],
         smoothing: float,
         min_amplitude: float,
-        min_value: float,
+        min_value: float | None,
         min_width: float,
         max_migration: float,
         min_channels: int,
