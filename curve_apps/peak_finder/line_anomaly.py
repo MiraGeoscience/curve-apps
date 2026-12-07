@@ -39,7 +39,7 @@ class LineAnomaly:  # pylint: disable=R0902, duplicate-code
         minimal_output=False,
         min_amplitude=25,
         min_channels=3,
-        min_value=-np.inf,
+        min_value: float | None = None,
         min_width=200.0,
         smoothing=1,
         n_groups=1,
@@ -159,7 +159,7 @@ class LineAnomaly:  # pylint: disable=R0902, duplicate-code
         self._min_amplitude = value
 
     @property
-    def min_value(self) -> float:
+    def min_value(self) -> float | None:
         """
         Minimum data value of anomaly.
         """
