@@ -32,7 +32,7 @@ class LineData:  # pylint: disable=too-many-instance-attributes
         min_amplitude: int,
         min_width: float,
         max_migration: float,
-        min_value: float | None = None,
+        min_value: float,
     ):
         self.data_values = data_values
         self.data_id = data_id
@@ -141,7 +141,7 @@ class LineData:  # pylint: disable=too-many-instance-attributes
         self._max_migration = value
 
     @property
-    def min_value(self) -> float | None:
+    def min_value(self) -> float:
         """
         Min data value for anomaly.
         """
@@ -185,7 +185,7 @@ class LineData:  # pylint: disable=too-many-instance-attributes
             self._peaks = np.where(
                 (np.diff(np.sign(dx)) != 0)
                 & (ddx[1:] < 0)
-                & (True if self.min_value is None else (values[:-1] > self.min_value))
+                & (values[:-1] > self.min_value)
             )[0]
         return self._peaks
 
@@ -203,7 +203,7 @@ class LineData:  # pylint: disable=too-many-instance-attributes
             lows = np.where(
                 (np.diff(np.sign(dx)) != 0)
                 & (ddx[1:] > 0)
-                & (True if self.min_value is None else (values[:-1] >= self.min_value))  # pylint: disable=unsubscriptable-object
+                & (values[:-1] >= self.min_value)  # pylint: disable=unsubscriptable-object
             )[0]
             self._lows = np.r_[0, lows, self.position.locations_resampled.shape[0] - 1]
         return self._lows
@@ -222,7 +222,7 @@ class LineData:  # pylint: disable=too-many-instance-attributes
             self._inflect_up = np.where(
                 (np.diff(np.sign(ddx)) != 0)
                 & (dx[1:] > 0)
-                & (True if self.min_value is None else (values[:-1] >= self.min_value))  # pylint: disable=unsubscriptable-object
+                & (values[:-1] >= self.min_value)  # pylint: disable=unsubscriptable-object
             )[0]
         return self._inflect_up
 
@@ -240,7 +240,7 @@ class LineData:  # pylint: disable=too-many-instance-attributes
             self._inflect_down = np.where(
                 (np.diff(np.sign(ddx)) != 0)
                 & (dx[1:] < 0)
-                & (True if self.min_value is None else (values[:-1] >= self.min_value))  # pylint: disable=unsubscriptable-object
+                & (values[:-1] >= self.min_value)  # pylint: disable=unsubscriptable-object
             )[0]
         return self._inflect_down
 
