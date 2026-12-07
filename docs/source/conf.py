@@ -49,6 +49,7 @@ extensions = [
     "sphinx.ext.viewcode",
     "sphinx_issues",
     "sphinxcontrib.googleanalytics",
+    "autodoc_pydantic",
 ]
 intersphinx_mapping = {
     "numpy": ("https://numpy.org/doc/stable/", None),

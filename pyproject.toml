@@ -101,6 +101,7 @@ docs = [
     "sphinx-issues",
     "sphinx-rtd-theme",
     "sphinxcontrib-googleanalytics",
+    "autodoc-pydantic"
 ]
 
 [tool.poetry.requires-plugins]
