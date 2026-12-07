@@ -65,7 +65,7 @@ class PeakFinderDriver(Driver):
         property_groups: list[PropertyGroup],
         smoothing: float,
         min_amplitude: float,
-        min_value: float | None,
+        min_value: float,
         min_width: float,
         max_migration: float,
         min_channels: int,
