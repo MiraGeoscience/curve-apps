@@ -120,7 +120,6 @@ sphinx-autodoc-typehints = "*"
 sphinx-issues = "*"
 sphinx-rtd-theme = "*"
 sphinxcontrib-googleanalytics = "*"
-autodoc-pydantic = "*"
 
 [feature.docs.tasks._install-no-deps]
 cmd = "uv pip install --python \"$CONDA_PREFIX\" --no-deps ."
