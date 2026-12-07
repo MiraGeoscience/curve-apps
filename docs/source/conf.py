@@ -28,6 +28,8 @@ version = full_version.base_version
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 autodoc_mock_imports = [
     "numpy",
+    "curve_apps",
+    "waitress",
     "geoh5py",
     "scipy",
     "skimage",
