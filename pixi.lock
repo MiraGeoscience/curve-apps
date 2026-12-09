@@ -187,8 +187,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/noarch/waitress-3.0.2-pyhcf101f3_2.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
       win-64:
       - conda: https://repo.prefix.dev/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -354,8 +354,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-1.3.2-hfd05255_3.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
   docs:
     channels:
     - url: https://repo.prefix.dev/conda-forge/
@@ -629,8 +629,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/noarch/waitress-3.0.2-pyhcf101f3_2.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
       win-64:
       - conda: https://repo.prefix.dev/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -782,8 +782,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-1.3.2-hfd05255_3.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
   py313:
     channels:
     - url: https://repo.prefix.dev/conda-forge/
@@ -942,8 +942,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/noarch/waitress-3.0.2-pyhcf101f3_2.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
       win-64:
       - conda: https://repo.prefix.dev/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -1095,8 +1095,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-1.3.2-hfd05255_3.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
   py314:
     channels:
     - url: https://repo.prefix.dev/conda-forge/
@@ -1257,8 +1257,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/noarch/waitress-3.0.2-pyhcf101f3_2.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
       win-64:
       - conda: https://repo.prefix.dev/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -1410,8 +1410,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-1.3.2-hfd05255_3.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
   runtime:
     channels:
     - url: https://repo.prefix.dev/conda-forge/
@@ -1555,8 +1555,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/noarch/waitress-3.0.2-pyhcf101f3_2.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
       win-64:
       - conda: https://repo.prefix.dev/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -1692,8 +1692,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-1.3.2-hfd05255_3.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
   runtime-py313:
     channels:
     - url: https://repo.prefix.dev/conda-forge/
@@ -1835,8 +1835,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/noarch/waitress-3.0.2-pyhcf101f3_2.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
       win-64:
       - conda: https://repo.prefix.dev/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -1972,8 +1972,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-1.3.2-hfd05255_3.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
   runtime-py314:
     channels:
     - url: https://repo.prefix.dev/conda-forge/
@@ -2117,8 +2117,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/noarch/waitress-3.0.2-pyhcf101f3_2.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
       win-64:
       - conda: https://repo.prefix.dev/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://repo.prefix.dev/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -2254,8 +2254,8 @@ environments:
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-1.3.2-hfd05255_3.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zlib-ng-2.3.3-h0261ad2_1.conda
       - conda: https://repo.prefix.dev/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
-      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+      - pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
+      - pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
 packages:
 - conda: https://repo.prefix.dev/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -8001,19 +8001,19 @@ packages:
     - zstd >=1.6.0,<1.7.0a0
   size: 368181
   timestamp: 1795494307922
-- pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=release%2Fga-4.9#b9cdc73a2e5e83459877fa146160f386198ab5d1
+- pypi: git+https://github.com/MiraGeoscience/geoapps-utils.git?rev=develop#012b9a59097e09c278c2e259d46dc3b7a11fd59e
   name: geoapps-utils
-  version: 0.8.0rc2.dev1+b9cdc73
+  version: 0.8.0rc2.dev10+012b9a5
   requires_dist:
-  - geoh5py>=0.14.0rc1,<0.15
+  - geoh5py>=0.14.0rc1,<0.16a0.dev0
   - matplotlib==3.10.*
   - numpy>=2.4.2,<2.5
   - pydantic==2.12.*
   - scipy==1.17.*
   requires_python: '>=3.12,<3.15'
-- pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=release%2Fga-4.9#7106e22d48280193c7769d1655e3043e0d76ffd1
+- pypi: git+https://github.com/MiraGeoscience/geoh5py.git?rev=develop#2fb3508c621c65fc3fb2c403694ceb6d316be722
   name: geoh5py
-  version: 0.14.0rc1
+  version: 0.14.0rc2.dev35+2fb3508c
   requires_dist:
   - pillow==13.*
   - defusedxml>=0.7.1,<0.8
