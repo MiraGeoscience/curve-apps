@@ -23,7 +23,7 @@ from geoh5py.workspace import Workspace
 from scipy import stats
 
 from curve_apps.peak_finder.application import PeakFinder, PeakFinderDriver
-from curve_apps.peak_finder.params import PeakFinderParams
+from curve_apps.peak_finder.options import PeakFinderParams
 
 
 # pylint: disable=R0801

@@ -12,8 +12,12 @@ along with various metrics for characterization and targeting.
 
 The peak-finder application can operate in two modes:
 
- - :ref:`Interactive <peak_finder_interactive_application>` (shown above)
- - :ref:`Standalone <peak_finder_standalone_application>`
+.. toctree::
+   :maxdepth: 1
+
+   interactive_application
+   standalone_application
+
 
 While initially designed for TEM data, the same application can be used for
 characterization of anomalies of mixed data types (eg. magnetics, gravity,
@@ -65,6 +69,8 @@ proximity:
 .. figure:: ../images/peak_finder/methodology/peak_finder_params.png
     :name: anomaly
 
+.. _Detection Parameters:
+
 Detection Parameters
 --------------------
 
@@ -73,7 +79,7 @@ Detection Parameters
 Masking Data
 ~~~~~~~~~~~~
 
-.. autoproperty:: curve_apps.peak_finder.params.PeakFinderParams.masking_data
+.. autoproperty:: curve_apps.peak_finder.options.PeakFinderParams.masking_data
 
 Masking data is used to filter out data points that are not considered by the algorithm.
 This is useful for focusing on specific regions of interest.
@@ -83,7 +89,7 @@ This is useful for focusing on specific regions of interest.
 Smoothing
 ~~~~~~~~~
 
-.. autoproperty:: curve_apps.peak_finder.params.PeakFinderParams.smoothing
+.. autoproperty:: curve_apps.peak_finder.options.PeakFinderParams.smoothing
 
 The running mean replaces each data by the average of its ``N`` neighbours:
 
@@ -104,7 +110,7 @@ neighbours used in the mean.
 Minimum Amplitude
 ~~~~~~~~~~~~~~~~~
 
-.. autoproperty:: curve_apps.peak_finder.params.PeakFinderParams.min_amplitude
+.. autoproperty:: curve_apps.peak_finder.options.PeakFinderParams.min_amplitude
 
 Threshold value (:math:`\delta A`) for filtering small anomalies based on the anomaly
 minimum (:math:`d_{min}`) and maximum (:math:`d_{max}`).
@@ -124,7 +130,7 @@ See :ref:`figure <anomaly>` for a visual example of the anomaly amplitude.
 Minimum Data Value
 ~~~~~~~~~~~~~~~~~~
 
-.. autoproperty:: curve_apps.peak_finder.params.PeakFinderParams.min_value
+.. autoproperty:: curve_apps.peak_finder.options.PeakFinderParams.min_value
 
 The minimum data threshold (:math:`\delta_d`) (see :ref:`Figure <anomaly>`) can be defined by:
 
@@ -147,7 +153,7 @@ The minimum data threshold (:math:`\delta_d`) (see :ref:`Figure <anomaly>`) can 
 Minimum Width
 ~~~~~~~~~~~~~
 
-.. autoproperty:: curve_apps.peak_finder.params.PeakFinderParams.min_width
+.. autoproperty:: curve_apps.peak_finder.options.PeakFinderParams.min_width
 
 The minimum distance (m) between the start and the end of an anomaly group to be considered.
 
@@ -160,7 +166,7 @@ The minimum distance (m) between the start and the end of an anomaly group to be
 Maximum Peak Migration
 ~~~~~~~~~~~~~~~~~~~~~~
 
-.. autoproperty:: curve_apps.peak_finder.params.PeakFinderParams.max_migration
+.. autoproperty:: curve_apps.peak_finder.options.PeakFinderParams.max_migration
 
 The maximum distance (m) between the peaks within a group of anomalies. This
 parameter depends on the :ref:`Minimum number of channels <Minimum number of channels>`.
@@ -173,7 +179,7 @@ group of anomalies.
 Minimum number of channels
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-.. autoproperty:: curve_apps.peak_finder.params.PeakFinderParams.min_channels
+.. autoproperty:: curve_apps.peak_finder.options.PeakFinderParams.min_channels
 
 The minimum number of data channels required to form a group of anomalies.
 
@@ -185,7 +191,7 @@ group of anomalies.
 Merge N Peaks
 ~~~~~~~~~~~~~
 
-.. autoproperty:: curve_apps.peak_finder.params.PeakFinderParams.n_groups
+.. autoproperty:: curve_apps.peak_finder.options.PeakFinderParams.n_groups
 
 Post-grouping of anomalies based on the number of consicutive peaks. The parameter
 depends on the :ref:`Max Group Separation <Max Group Separation>`.
@@ -198,6 +204,6 @@ depends on the :ref:`Max Group Separation <Max Group Separation>`.
 Max Group Separation
 ~~~~~~~~~~~~~~~~~~~~
 
-.. autoproperty:: curve_apps.peak_finder.params.PeakFinderParams.max_separation
+.. autoproperty:: curve_apps.peak_finder.options.PeakFinderParams.max_separation
 
 The maximum distance (m) between the start and the end of a neighboring groups.

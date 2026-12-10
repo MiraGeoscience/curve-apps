@@ -9,7 +9,7 @@
 # ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
 import numpy as np
 from geoh5py import Workspace
-from geoh5py.objects import Grid2D, Points
+from geoh5py.objects import Curve, Grid2D, Points
 
 from curve_apps.contours.driver import ContoursDriver
 from curve_apps.contours.options import ContourParameters
@@ -76,7 +76,7 @@ def test_driver_grid_origin(tmp_path):
     )
     ContoursDriver(params).run()
     curve = ws.get_entity("contour")[0]
-    assert curve is not None
+    assert isinstance(curve, Curve)
     assert np.allclose(curve.vertices[:, 2], 30)
     assert np.all(curve.vertices[:, 0] >= 100)
     assert np.all(curve.vertices[:, 1] >= 200)

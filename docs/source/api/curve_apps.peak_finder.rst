@@ -92,10 +92,10 @@ curve\_apps.peak\_finder.line\_position module
    :undoc-members:
    :show-inheritance:
 
-curve\_apps.peak\_finder.params module
---------------------------------------
+curve\_apps.peak\_finder.options module
+---------------------------------------
 
-.. automodule:: curve_apps.peak_finder.params
+.. automodule:: curve_apps.peak_finder.options
    :members:
    :undoc-members:
    :show-inheritance:

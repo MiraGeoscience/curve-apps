@@ -32,7 +32,7 @@ class LineData:  # pylint: disable=too-many-instance-attributes
         min_amplitude: int,
         min_width: float,
         max_migration: float,
-        min_value: float = -np.inf,
+        min_value: float,
     ):
         self.data_values = data_values
         self.data_id = data_id
@@ -185,7 +185,7 @@ class LineData:  # pylint: disable=too-many-instance-attributes
             self._peaks = np.where(
                 (np.diff(np.sign(dx)) != 0)
                 & (ddx[1:] < 0)
-                & (values[:-1] > self.min_value)  # pylint: disable=unsubscriptable-object
+                & (values[:-1] > self.min_value)
             )[0]
         return self._peaks
 
