@@ -29,7 +29,6 @@ Content
 .. toctree::
    :maxdepth: 1
 
-   getting_started
    usage
    edge_detection
    trend_lines
