@@ -27,7 +27,8 @@ from geoapps_utils.utils.plotting import format_axis, symlog
 from geoh5py.data import BooleanData, Data, ReferencedData
 from geoh5py.objects import Curve
 from geoh5py.shared.utils import fetch_active_workspace
-from geoh5py.ui_json import InputFile
+from geoh5py.ui_json import UIJson
+from geoh5py.workspace import Workspace
 from tqdm import tqdm
 
 from curve_apps import assets_path
@@ -76,6 +77,7 @@ class PeakFinder(BaseDashApplication):  # pylint: disable=too-many-public-method
 
         super().__init__(params, ui_json_data=ui_json_data)
 
+        self._temp_workspace = Workspace()
         self._app = None
 
         # Getting app layout
@@ -323,11 +325,21 @@ class PeakFinder(BaseDashApplication):  # pylint: disable=too-many-public-method
         self._computed_lines = value
 
     @property
-    def survey(self) -> Curve | None:
-        """
-        Current survey object.
-        """
-        return self.params.survey
+    def survey(self):
+        """Temporary in-memory survey object."""
+        if self._survey is None and self.params.objects is not None:
+            self._temp_workspace = Workspace()
+            with fetch_active_workspace(self.params.geoh5):
+                self._survey = self.params.objects.copy(parent=self._temp_workspace)
+
+        return self._survey
+
+    @survey.setter
+    def survey(self, val: Curve | None):
+        if not isinstance(val, Curve | type(None)):
+            raise TypeError(f"Survey must be of type {Curve}")
+
+        self._survey = val
 
     @property
     def property_groups(self) -> dict | None:
@@ -898,10 +910,10 @@ class PeakFinder(BaseDashApplication):  # pylint: disable=too-many-public-method
                         ]
 
         # Update linear threshold
-        pos_vals = all_values[all_values > 0]  # type: ignore
-
-        thresh_min = np.log10(np.min(pos_vals))
-        thresh_max = np.log10(np.max(pos_vals))
+        pos_vals = np.abs(all_values)
+        thresh_bounds = np.log10(np.r_[pos_vals.min(), pos_vals.max()])
+        thresh_min = thresh_bounds.min()
+        thresh_max = thresh_bounds.max()
         thresh_ticks = {
             t: "10E" + f"{t:.2g}" for t in np.linspace(thresh_min, thresh_max, 5)
         }
@@ -1510,6 +1522,9 @@ class PeakFinder(BaseDashApplication):  # pylint: disable=too-many-public-method
             return
 
         if y_min is not None and y_max is not None:
+            if min_value > y_max:
+                min_value = np.nan
+
             self.figure.update_layout(
                 {"yaxis_range": [np.nanmax([y_min, min_value]), y_max]}
             )
@@ -1890,20 +1905,20 @@ class PeakFinder(BaseDashApplication):  # pylint: disable=too-many-public-method
 
     def trigger_click(  # pylint: disable=too-many-arguments, too-many-locals
         self,
-        n_clicks: int,
-        flip_sign: list[bool],
-        trend_lines: list[bool],
-        masking_data: str | None,
-        smoothing: float,
-        min_amplitude: float,
-        min_value: float,
-        min_width: float,
-        max_migration: float,
-        min_channels: int,
-        n_groups: int,
-        max_separation: float,
-        selected_line: int,
-        ga_group_name: str,
+        n_clicks,
+        flip_sign,
+        trend_lines,
+        masking_data,
+        smoothing,
+        min_amplitude,
+        min_value,
+        min_width,
+        max_migration,
+        min_channels,
+        n_groups,
+        max_separation,
+        selected_line,
+        ga_group_name,
     ) -> list[str]:
         """
         Write output ui.json file and workspace, run driver.
@@ -1927,18 +1942,33 @@ class PeakFinder(BaseDashApplication):  # pylint: disable=too-many-public-method
         """
         # Update self.params from dash component values
         with fetch_active_workspace(self.params.geoh5) as workspace:
-            param_dict = self.get_params_dict(locals())
+            param_dict = self.get_params_dict(
+                {
+                    "n_clicks": n_clicks,
+                    "flip_sign": flip_sign,
+                    "trend_lines": trend_lines,
+                    "masking_data": masking_data,
+                    "smoothing": smoothing,
+                    "min_amplitude": min_amplitude,
+                    "min_value": min_value,
+                    "min_width": min_width,
+                    "max_migration": max_migration,
+                    "min_channels": min_channels,
+                    "n_groups": n_groups,
+                    "max_separation": max_separation,
+                    "selected_line": selected_line,
+                    "ga_group_name": ga_group_name,
+                }
+            )
             param_dict.update(
                 {
                     "geoh5": workspace,
                     "objects": self.params.objects,
                     "line_field": self.params.line_field,
+                    "out_group": self.params.out_group,
                     "monitoring_directory": self.params.monitoring_directory,
                 }
             )
-
-            if masking_data == "None":
-                param_dict["masking_data"] = None
 
             if self.property_groups is not None:
                 p_g_new = {
@@ -1949,16 +1979,13 @@ class PeakFinder(BaseDashApplication):  # pylint: disable=too-many-public-method
                     param_dict[f"group_{value['param']}_color"] = value["color"]
 
         # Write output uijson.
-        new_params = PeakFinderParams(**param_dict, validate=False)
+        new_params = PeakFinderParams(**param_dict)
         name = workspace.h5file.stem.replace(".ui", "")
-        new_params.write_input_file(
-            name=name + ".ui.json",
-            path=workspace.h5file.parent,
-            validate=False,
+        ui_json = new_params.write_ui_json(
+            (workspace.h5file.parent / name).with_suffix(".ui.json"),
         )
-
-        driver = PeakFinderDriver(new_params)
-        driver.run()
+        self.params.geoh5.close()
+        PeakFinderDriver.start(ui_json)
 
         return ["Saved to " + str(workspace.h5file)]
 
@@ -1982,10 +2009,9 @@ class PeakFinder(BaseDashApplication):  # pylint: disable=too-many-public-method
 if __name__ == "__main__":
     logger.info("Loading the geoh5 file . . .")
     FILE = sys.argv[1]
-    ifile = InputFile.read_ui_json(FILE)
-    if ifile.data["launch_dash"]:
-        peak_parameters = PeakFinderParams(input_file=ifile)
-
+    ifile = UIJson.read(FILE)
+    peak_parameters = PeakFinderParams.build(ifile)
+    if peak_parameters.launch_dash:
         with peak_parameters.geoh5.open(mode="r"):
             _ = peak_parameters.survey  # Trigger computation
             logger.info("Loaded. Launching peak finder app . . .")
@@ -1996,5 +2022,5 @@ if __name__ == "__main__":
 
     else:
         logger.info("Loaded. Running peak finder driver . . .")
-        PeakFinderDriver.start(FILE)
+        PeakFinderDriver.start(ifile)
     logger.info("Done")

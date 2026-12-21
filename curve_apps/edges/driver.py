@@ -15,20 +15,20 @@ import logging
 import sys
 
 import numpy as np
+from geoapps_utils.base import Driver
 from geoapps_utils.utils.locations import (
     get_overlapping_limits,
     map_indices_to_coordinates,
 )
 from geoh5py.data import FloatData
 from geoh5py.objects import Curve, Grid2D
-from geoh5py.ui_json import InputFile, utils
+from geoh5py.ui_json import utils
 from scipy.spatial import cKDTree
 from skimage.feature import canny  # pylint: disable=no-name-in-module
 from skimage.transform import (  # pylint: disable=no-name-in-module
     probabilistic_hough_line,
 )
 
-from curve_apps.driver import BaseCurveDriver
 from curve_apps.edges.options import EdgeDetectionParameters, EdgeParameters
 from curve_apps.utils import orientation_from_segments
 
@@ -36,7 +36,7 @@ from curve_apps.utils import orientation_from_segments
 logger = logging.getLogger(__name__)
 
 
-class EdgesDriver(BaseCurveDriver):
+class EdgesDriver(Driver):
     """
     Driver for the edge detection application.
 
@@ -45,10 +45,7 @@ class EdgesDriver(BaseCurveDriver):
 
     _params_class = EdgeParameters
 
-    def __init__(self, parameters: EdgeParameters | InputFile):
-        super().__init__(parameters)
-
-    def make_curve(self):
+    def run(self):
         """
         Make curve object from edges detected in source data.
 
@@ -85,21 +82,14 @@ class EdgesDriver(BaseCurveDriver):
 
             # Compute positive angle from North
             length, orientation = orientation_from_segments(vertices, cells)
-
-            # TODO: Assign values to vertices until better handling of cell data by GA
-            vert_azimuth = np.zeros(curve.n_vertices) * np.nan
-            vert_azimuth[cells.flatten()] = np.repeat(orientation, 2)
             curve.add_data(
                 {
-                    "azimuth": {"values": np.degrees(vert_azimuth)},
+                    "azimuth": {"values": np.degrees(orientation)},
                 }
             )
-
-            vert_lengths = np.zeros(curve.n_vertices) * np.nan
-            vert_lengths[cells.flatten()] = np.repeat(length, 2)
             curve.add_data(
                 {
-                    "lengths": {"values": vert_lengths},
+                    "lengths": {"values": length},
                 }
             )
 
@@ -209,7 +199,6 @@ class EdgesDriver(BaseCurveDriver):
         x_limits = get_overlapping_limits(canny_image.shape[0], width)
         y_limits = get_overlapping_limits(canny_image.shape[1], width)
 
-        # TODO: Loop in parallel
         indices = []
         for x_lim in x_limits:
             for y_lim in y_limits:
