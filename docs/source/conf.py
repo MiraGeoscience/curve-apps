@@ -27,17 +27,20 @@ version = full_version.base_version
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 autodoc_mock_imports = [
-    "numpy",
-    "geoh5py",
-    "scipy",
-    "skimage",
-    "geoapps_utils",
-    "pydantic",
-    "tqdm",
-    "webview",
     "dash",
     "dash_daq",
     "dash_bootstrap_components",
+    "dask",
+    "geoapps_utils",
+    "geoh5py",
+    "numpy",
+    "plotly",
+    "pydantic",
+    "skimage",
+    "scipy",
+    "tqdm",
+    "waitress",
+    "webview",
 ]
 extensions = [
     "sphinx.ext.autodoc",

@@ -37,7 +37,7 @@ from curve_apps.peak_finder.base_dash import BaseDashApplication
 from curve_apps.peak_finder.driver import PeakFinderDriver
 from curve_apps.peak_finder.layout import peak_finder_layout
 from curve_apps.peak_finder.line_position import LinePosition
-from curve_apps.peak_finder.params import PeakFinderParams
+from curve_apps.peak_finder.options import PeakFinderParams
 from curve_apps.peak_finder.utils import get_ordered_survey_lines
 
 

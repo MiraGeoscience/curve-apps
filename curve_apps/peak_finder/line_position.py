@@ -19,7 +19,7 @@ class LinePosition:  # pylint: disable=R0902
     """
     Compute and store the derivatives of inline data values. The values are
     re-sampled at a constant interval, padded then transformed to the Fourier
-    domain using the :obj:`numpy.fft` package.
+    domain using the `numpy.fft` package.
 
     :param locations: An array of data locations, either as distance along line
         or 3D coordinates.
@@ -28,7 +28,7 @@ class LinePosition:  # pylint: disable=R0902
     :param values: Data values used to compute derivatives over,
         shape(locations.shape[0],).
     :param smoothing: Number of neighbours used by the
-        :obj:`geoapps.utils.running_mean` routine.
+        `geoapps_utils.utils.numerical.running_mean` routine.
     :param residual: Use the residual between the values and the running mean to
         compute derivatives.
     :param sampling: Sampling interval length (m) used in the FFT.

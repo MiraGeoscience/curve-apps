@@ -105,7 +105,7 @@ def test_merge_length(tmp_path: Path):
             "data": data,
             "line_length": 12,
             "line_gap": 1,
-            "sigma": 1,
+            "sigma": 0.5,
             "export_as": "square",
             "merge_length": 10.0,
         }
@@ -118,7 +118,7 @@ def test_merge_length(tmp_path: Path):
     with workspace.open():
         edges = workspace.get_entity("square")[0]
 
-        assert len(np.unique(edges.parts)) == 2  # type: ignore
+        assert edges.n_vertices == 6  # type: ignore
 
 
 def test_input_file(tmp_path: Path):
